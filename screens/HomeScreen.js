@@ -1,17 +1,29 @@
 // screens/HomeScreen.js
 
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { useAuth } from '../context/AuthContext';
 
-// We access the parameters passed during navigation via the 'route' prop
-// Navigasyon sırasında gönderilen parametrelere 'route' prop'u üzerinden erişiriz
-export default function HomeScreen({ route }) {
-  // Extract username from params (with a fallback just in case)
-  // Parametrelerden kullanıcı adını çıkar (her ihtimale karşı yedek değer ile)
-  const { username } = route.params || { username: 'Guest' };
+export default function HomeScreen({ navigation }) {
+  // Get user and logout function from context
+  // Context'ten kullanıcı ve çıkış fonksiyonunu al
+  const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    // Navigate back to Login screen
+    // Login ekranına geri dön
+    navigation.replace('Login');
+  };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Welcome, {username}!</Text>
+      {/* Access user data from global state */}
+      {/* Global state'ten kullanıcı verisine eriş */}
+      <Text style={styles.title}>Welcome, {user?.username}!</Text>
+      
+      <Pressable style={styles.button} onPress={handleLogout}>
+        <Text style={styles.buttonText}>Logout</Text>
+      </Pressable>
     </View>
   );
 }
@@ -22,8 +34,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  text: {
+  title: {
     fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: '#FF3B30', // Red for logout
+    padding: 15,
+    borderRadius: 8,
+  },
+  buttonText: {
+    color: '#fff',
     fontWeight: 'bold',
   },
 });
