@@ -1,11 +1,17 @@
+// screens/HomeScreen.js
+
 import { View, Text, StyleSheet } from 'react-native';
 
-export default function HomeScreen() {
+// We access the parameters passed during navigation via the 'route' prop
+// Navigasyon sırasında gönderilen parametrelere 'route' prop'u üzerinden erişiriz
+export default function HomeScreen({ route }) {
+  // Extract username from params (with a fallback just in case)
+  // Parametrelerden kullanıcı adını çıkar (her ihtimale karşı yedek değer ile)
+  const { username } = route.params || { username: 'Guest' };
+
   return (
     <View style={styles.container}>
-      {/* Placeholder text for now */}
-      {/* Şimdilik yer tutucu metin */}
-      <Text>Home Screen</Text>
+      <Text style={styles.text}>Welcome, {username}!</Text>
     </View>
   );
 }
@@ -15,5 +21,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  text: {
+    fontSize: 24,
+    fontWeight: 'bold',
   },
 });
