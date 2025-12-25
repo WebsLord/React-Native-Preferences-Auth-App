@@ -2,15 +2,10 @@
 
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, Alert } from 'react-native';
-// Import the custom hook
-// Özel hook'u içe aktar
 import { useAuth } from '../context/AuthContext';
 
-export default function LoginScreen({ navigation }) {
+export default function LoginScreen() {
   const [username, setUsername] = useState('');
-  
-  // Get the login function from context
-  // Context'ten login fonksiyonunu al
   const { login } = useAuth();
 
   const handleLogin = () => {
@@ -23,9 +18,10 @@ export default function LoginScreen({ navigation }) {
     // Global giriş fonksiyonunu çağır
     login(username);
 
-    // Navigate to Home (no params needed anymore!)
-    // Home'a git (artık parametreye gerek yok!)
-    navigation.replace('Home');
+    // KOD SİLİNDİ: navigation.replace('Home');
+    // We don't need to navigate manually anymore. 
+    // The App.js conditional rendering will switch to Home automatically when 'user' state changes.
+    // Artık manuel navigasyona gerek yok. State değişince App.js otomatik olarak Home'a geçecek.
   };
 
   return (
